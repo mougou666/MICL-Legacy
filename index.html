@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MICL · Legacy WebKit</title>
+<link rel="stylesheet" href="micl.css">
+<style>
+/* 仅用于本演示页排版 */
+body{background:#F6FAFE}
+.hero{padding:28px 16px 18px;border-bottom:1px solid #EBEEF3}
+.hero .cap{font-size:11px;letter-spacing:.1em;color:#71787E}
+.hero h1{font-size:28px;font-weight:600;letter-spacing:-.02em;padding-top:6px}
+.hero p{font-size:13.5px;color:#41484D;padding-top:8px;line-height:20px}
+.tag{display:inline-block;margin-top:12px;padding:5px 10px;background:#C6E7FF;color:#004C6B;font-size:11.5px;-webkit-border-radius:12px;border-radius:12px}
+.pal{overflow:hidden;padding-top:4px}
+.pal i{float:left;width:44px;height:44px;margin:0 8px 8px 0;-webkit-border-radius:8px;border-radius:8px}
+.sec{background:#F6FAFE}
+.foot{padding:24px 16px 90px;font-size:11.5px;color:#71787E;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="page" id="page">
+
+  <div class="hero">
+    <div class="cap">MATERIAL 3 EXPRESSIVE · LEGACY WEBKIT</div>
+    <h1>MICL</h1>
+    <p>material-inspired component library 的老 WebKit 版本。纯 HTML/CSS/JS，不使用 var()、calc()、flex。</p>
+    <div class="tag">airblue 浅色 · 320px 起</div>
+  </div>
+
+  <!-- 色板 -->
+  <div class="sec">
+    <span class="lbl">COLOR ROLES</span>
+    <div class="pal">
+      <i style="background:#206487"></i><i style="background:#C6E7FF"></i>
+      <i style="background:#D2E5F4"></i><i style="background:#EBEEF3"></i>
+      <i style="background:#F6FAFE;border:1px solid #DFE3E8"></i><i style="background:#181C1F"></i>
+      <i style="background:#BA1A1A"></i><i style="background:#FFDAD6"></i>
+    </div>
+  </div>
+
+  <!-- 文字 -->
+  <div class="sec">
+    <span class="lbl">TYPOGRAPHY</span>
+    <div class="display">Display 32</div>
+    <div class="headline">Headline 24</div>
+    <div class="title-l">Title large 20</div>
+    <div class="title-m">Title medium 16</div>
+    <div class="body-m muted">Body medium 14 · 说明文字</div>
+    <div class="label-s" style="padding-top:8px">Label small 11</div>
+  </div>
+
+  <!-- 按钮 -->
+  <div class="sec">
+    <span class="lbl">BUTTONS</span>
+    <div class="row">
+      <a class="btn btn-fill" onclick="snack('Filled 按钮')">Filled</a>
+      <a class="btn btn-tonal">Tonal</a>
+      <a class="btn btn-out">Outlined</a>
+      <a class="btn btn-text">Text</a>
+      <a class="btn btn-elev">Elevated</a>
+      <a class="btn btn-fill" disabled>Disabled</a>
+      <a class="btn btn-tonal btn-sm">Small</a>
+    </div>
+    <div class="row" style="padding-top:12px">
+      <a class="ibtn" onclick="openMenu(this,'menu1')"><i class="ico i-more"><i></i><i></i><i></i></i></a>
+      <a class="ibtn"><i class="ico i-search"><i></i></i></a>
+      <a class="ibtn"><i class="ico i-close"><i></i><i></i></i></a>
+      <a class="fab" onclick="openSheet()"><i class="ico i-plus"></i></a>
+      <a class="fab-ext" onclick="openDialog()"><i class="ico i-plus"></i>新建</a>
+    </div>
+    <div class="menu" id="menu1">
+      <div class="mi" onclick="closeMenu('menu1');snack('编辑')">编辑</div>
+      <div class="mi" onclick="closeMenu('menu1');snack('分享')">分享</div>
+      <div class="mi" onclick="closeMenu('menu1');snack('删除')">删除</div>
+    </div>
+  </div>
+
+  <!-- Chip -->
+  <div class="sec">
+    <span class="lbl">CHIPS</span>
+    <div class="row">
+      <a class="chip"><span class="dot"></span>Assist</a>
+      <a class="chip chip-sel">已选中</a>
+      <a class="chip chip-out">筛选</a>
+      <a class="chip">输入<span class="x"><i></i><i></i></span></a>
+    </div>
+  </div>
+
+  <!-- 卡片 -->
+  <div class="sec">
+    <span class="lbl">CARDS</span>
+    <div class="wrap">
+      <div class="card"><div class="card-h"></div>
+        <div class="title-m">Elevated</div>
+        <div class="body-m muted">12dp 圆角，1dp 抬升阴影。</div>
+      </div>
+      <div class="card card-fill">
+        <div class="title-m">Filled</div>
+        <div class="body-m muted">用 surface-container 填充，没有阴影。</div>
+      </div>
+      <div class="card card-out">
+        <div class="title-m">Outlined</div>
+        <div class="body-m muted">1px 描边，适合信息密度高的列表。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 列表 -->
+  <div class="sec">
+    <span class="lbl">LISTS</span>
+    <div class="list">
+      <div class="li"><div class="lead">测</div>
+        <div class="body"><div class="t1">测试联系人</div><div class="t2">在线 · 刚刚活跃</div></div>
+        <div class="trail">08:05</div>
+      </div>
+      <div class="li"><div class="lead sq">群</div>
+        <div class="body"><div class="t1">H1 开发群 <span class="badge">2</span></div><div class="t2">3 人 · 群里的时候</div></div>
+        <div class="trail"><i class="ico i-fwd" style="margin-top:22px"></i></div>
+      </div>
+      <div class="li no-lead">
+        <div class="body"><div class="t1">无头像行</div><div class="t2">两行文本，无 leading 元素</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 输入 -->
+  <div class="sec">
+    <span class="lbl">TEXT FIELDS &amp; SEARCH</span>
+    <div class="wrap">
+      <div class="field"><div class="lb">昵称</div><input value="学习机测试号"><div class="bar"></div></div>
+      <div class="field field-out"><div class="lb">群号</div><input placeholder="输入群号"></div>
+      <div class="search"><i class="ico i-search" style="left:18px"><i></i></i><input placeholder="搜索好友或群"><a class="ibtn trail" style="top:8px"><i class="ico i-more"><i></i><i></i><i></i></i></a></div>
+    </div>
+  </div>
+
+  <!-- 分段 -->
+  <div class="sec">
+    <span class="lbl">SEGMENTED BUTTON</span>
+    <div class="wrap">
+      <div class="seg2">
+        <div class="ind"></div>
+        <div class="s on" onclick="segGo(this)">好友 31</div>
+        <div class="s" onclick="segGo(this)">群 1</div>
+        <div class="s" onclick="segGo(this)">最近 2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 选择控件 -->
+  <div class="sec">
+    <span class="lbl">SELECTION</span>
+    <div class="wrap">
+      <div class="li no-lead" style="border:0;padding-left:0">
+        <div class="body" style="margin:0">
+          <div class="title-m" style="float:left;line-height:32px">自动刷新</div>
+          <label class="sw" style="float:right"><input type="checkbox" checked><span class="tr"></span><span class="th"></span></label>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div style="padding:6px 0">
+        <label class="cb" style="margin-right:10px"><input type="checkbox" checked><span class="box"><i></i></span></label>
+        <span class="body-m">已勾选</span>
+        <label class="cb" style="margin:0 10px 0 24px"><input type="checkbox"><span class="box"><i></i></span></label>
+        <span class="body-m">未勾选</span>
+      </div>
+      <div style="padding:6px 0 14px">
+        <label class="rb" style="margin-right:10px"><input type="radio" name="r1" checked><span class="box"><i></i></span></label>
+        <span class="body-m">选项 A</span>
+        <label class="rb" style="margin:0 10px 0 24px"><input type="radio" name="r1"><span class="box"><i></i></span></label>
+        <span class="body-m">选项 B</span>
+      </div>
+      <input class="rng" type="range" min="0" max="100" value="45">
+    </div>
+  </div>
+
+  <!-- 进度 -->
+  <div class="sec">
+    <span class="lbl">PROGRESS &amp; BADGES</span>
+    <div class="wrap">
+      <div class="pg" style="margin-bottom:14px"><i style="width:60%"></i></div>
+      <div class="pg pg-ind"><i></i></div>
+      <div style="padding-top:16px">
+        <span class="badge">3</span>
+        <span class="badge dot"></span>
+        <span class="badge" style="background:#206487">NEW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶栏 -->
+  <div class="sec" style="padding-bottom:0">
+    <span class="lbl">APP BAR · 点左上角三杠开侧滑栏</span>
+  </div>
+  <div class="appbar">
+    <div class="left"><a class="ibtn" onclick="openDrawer()"><i class="ico i-menu"><i></i><i></i><i></i></i></a></div>
+    <div class="tt" style="left:56px">首页</div>
+    <div class="act"><a class="ibtn"><i class="ico i-search"><i></i></i></a></div>
+  </div>
+  <div class="appbar">
+    <div class="left"><a class="ibtn"><i class="ico i-back"></i></a></div>
+    <div class="tt mid">会话</div>
+    <div class="act"><a class="ibtn" onclick="openMenu(this,'menu1')"><i class="ico i-more"><i></i><i></i><i></i></i></a></div>
+  </div>
+  <div class="appbar appbar-large" style="border-bottom:0">
+    <div class="tt">消息</div>
+    <div class="sb">3 个未读会话</div>
+    <div class="act" style="top:24px"><a class="ibtn"><i class="ico i-search"><i></i></i></a></div>
+  </div>
+
+  <!-- 步进 -->
+  <div class="sec">
+    <span class="lbl">STEPPER · ALERT</span>
+    <div class="wrap">
+      <div class="step"><div class="no">1</div><div class="sh">扫码</div><div class="sd">手机上确认登录</div></div>
+      <div class="step"><div class="no">2</div><div class="sh">同步</div><div class="sd">拉取好友与最近会话</div></div>
+      <div class="step"><div class="no">3</div><div class="sh">完成</div><div class="sd">进入消息列表</div></div>
+      <div class="alert"><i class="ico i-close" style="float:left;margin:3px 10px 0 0"><i></i><i></i></i>登录票据已过期，请重新扫码。</div>
+    </div>
+  </div>
+
+  <!-- 形状 -->
+  <div class="sec">
+    <span class="lbl">SHAPE SCALE</span>
+    <div class="wrap"><div class="row">
+      <div class="shape" style="-webkit-border-radius:4px;border-radius:4px"></div>
+      <div class="shape" style="-webkit-border-radius:8px;border-radius:8px"></div>
+      <div class="shape" style="-webkit-border-radius:12px;border-radius:12px"></div>
+      <div class="shape" style="-webkit-border-radius:16px;border-radius:16px"></div>
+      <div class="shape" style="-webkit-border-radius:28px;border-radius:28px"></div>
+      <div class="shape" style="-webkit-border-radius:24px;border-radius:24px"></div>
+    </div></div>
+  </div>
+
+  <!-- 弹层触发 -->
+  <div class="sec">
+    <span class="lbl">OVERLAYS</span>
+    <div class="wrap row">
+      <a class="btn btn-tonal btn-sm" onclick="openSheet()">底部弹层</a>
+      <a class="btn btn-tonal btn-sm" onclick="openDialog()" style="margin-left:8px">对话框</a>
+      <a class="btn btn-tonal btn-sm" onclick="snack('已保存到本地')" style="margin-left:8px">提示条</a>
+    </div>
+  </div>
+
+  <!-- 应用外壳：三页切换 -->
+  <div class="sec"><span class="lbl">APP SHELL · 首页 / 消息 / 我的</span></div>
+  <div class="appbar">
+    <div class="left"><a class="ibtn" onclick="openDrawer()"><i class="ico i-menu"><i></i><i></i><i></i></i></a></div>
+    <div class="tt" style="left:56px" id="shellTitle">首页</div>
+    <div class="act"><a class="ibtn"><i class="ico i-search"><i></i></i></a></div>
+  </div>
+  <div class="panes">
+    <div class="pane on" id="pane1">
+      <div class="list">
+        <div class="li"><div class="lead">测</div><div class="body"><div class="t1">测试联系人</div><div class="t2">在线 · 刚刚活跃</div></div><div class="trail">08:05</div></div>
+        <div class="li"><div class="lead sq">群</div><div class="body"><div class="t1">H1 开发群 <span class="badge">2</span></div><div class="t2">3 人 · 群里的时候</div></div></div>
+        <div class="li"><div class="lead">陈</div><div class="body"><div class="t1">陈屿</div><div class="t2">手机在线</div></div></div>
+        <div class="li"><div class="lead">林</div><div class="body"><div class="t1">林一</div><div class="t2">离线</div></div></div>
+      </div>
+      <div class="wrap" style="padding-top:14px">
+        <a class="btn btn-tonal btn-sm" onclick="openSheet()">底部弹层</a>
+        <a class="btn btn-tonal btn-sm" onclick="openDialog()" style="margin-left:8px">对话框</a>
+      </div>
+    </div>
+    <div class="pane" id="pane2">
+      <div class="list">
+        <div class="li"><div class="lead sq">群</div><div class="body"><div class="t1">H1 开发群</div><div class="t2">群里的时候</div></div><div class="trail">08:05</div></div>
+        <div class="li"><div class="lead">测</div><div class="body"><div class="t1">测试联系人</div><div class="t2">skin touch send</div></div><div class="trail">00:00</div></div>
+      </div>
+      <div class="sec" style="padding-top:18px"><span class="lbl">会话动作</span></div>
+      <div class="wrap"><a class="btn btn-text btn-sm" onclick="snack('已标为已读')">全部已读</a></div>
+    </div>
+    <div class="pane" id="pane3">
+      <div class="wrap" style="padding-top:18px">
+        <div class="card card-fill" style="margin-bottom:14px">
+          <div style="overflow:hidden">
+            <div class="dw-av" style="margin-right:14px">学</div>
+            <div class="title-m" style="padding-top:2px">学习机测试号</div>
+            <div class="body-m muted">在线 · 本机登录</div>
+          </div>
+        </div>
+      </div>
+      <div class="list">
+        <div class="li no-lead"><div class="body"><div class="t1">账号与安全</div></div><div class="trail"><i class="ico i-fwd"></i></div></div>
+        <div class="li no-lead"><div class="body"><div class="t1">通知</div></div><div class="trail">已开</div></div>
+        <div class="li no-lead"><div class="body"><div class="t1">关于</div></div><div class="trail">v1</div></div>
+      </div>
+      <div class="wrap" style="padding-top:14px"><a class="btn btn-out btn-sm" onclick="openDrawer()">打开侧滑栏</a></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="it on" onclick="pageGo(this,'首页')">
+      <div class="ind"></div><i class="ico i-home"></i><div class="lb2">首页</div>
+    </div>
+    <div class="it" onclick="pageGo(this,'消息')">
+      <div class="ind"></div><i class="ico i-chat"></i><div class="lb2">消息</div>
+    </div>
+    <div class="it" onclick="pageGo(this,'我的')">
+      <div class="ind"></div><i class="ico i-person"></i><div class="lb2">我的</div>
+    </div>
+  </div>
+
+  <div class="foot">组件范围：按钮 / 图标按钮 / FAB / Chip / 卡片 / 列表 / 输入框 / 搜索 / 分段 / 开关 / 复选 / 单选 / 滑杆 / 进度 / 徽标 / 顶栏 / 导航栏 / 弹层 / 对话框 / 提示条 / 菜单 / 步进 / 提示条 / 形状<br>暂未包含：日期选择、时间选择、下拉选择（依赖现代 CSS 弹出层），其余组件均已可用</div>
+</div>
+
+<div class="ovl" id="ovl" onclick="closeSheet();closeDialog();closeDrawer();"></div>
+
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="title-m" style="padding:0 0 4px">底部弹层</div>
+  <div class="body-m muted" style="padding-bottom:16px">28dp 圆角，从底部升起，遮罩同步淡入。</div>
+  <a class="btn btn-fill" style="display:block;text-align:center" onclick="closeSheet()">确定</a>
+  <a class="btn btn-text" style="display:block;text-align:center;margin-top:4px" onclick="closeSheet()">取消</a>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dt">清除历史会话</div>
+  <div class="dm">只删除当前账号的本地消息与最近会话。</div>
+  <div class="da">
+    <div class="x" onclick="closeDialog()">取消</div>
+    <div class="y" onclick="closeDialog();snack('已清除')">确定</div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dw-h">
+    <div class="dw-av">学</div>
+    <div class="dw-n">学习机测试号</div>
+    <div class="dw-e">在线 · 本机登录</div>
+  </div>
+  <div class="dw-hr"></div>
+  <div class="di on" data-n="首页" onclick="drawerGo(this)"><i class="ico i-home"></i>首页</div>
+  <div class="di" data-n="消息" onclick="drawerGo(this)"><i class="ico i-chat"></i>消息<span class="cnt">3</span></div>
+  <div class="di" data-n="联系人" onclick="drawerGo(this)"><i class="ico i-person"></i>联系人</div>
+  <div class="dw-hr"></div>
+  <div class="di" data-n="设置" onclick="drawerGo(this)"><i class="ico i-tune"><i></i><i></i><i></i></i>设置</div>
+  <div class="dw-f">MICL · Legacy WebKit<br>组件数量 24</div>
+</div>
+
+<div class="snack" id="snack">提示</div>
+
+<script src="micl.js"></script>
+</body>
+</html>
